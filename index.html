@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Для самой лучшей мамы | С любовью</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #f5e6d3 0%, #f0d5b5 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Georgia', 'Times New Roman', serif;
+            padding: 16px;
+        }
+
+        .love-card {
+            max-width: 500px;
+            width: 100%;
+            background: rgba(255, 252, 245, 0.95);
+            backdrop-filter: blur(2px);
+            border-radius: 48px 32px 48px 32px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255, 215, 170, 0.5);
+            overflow: hidden;
+            transition: 0.3s;
+            padding: 20px 20px 30px;
+            text-align: center;
+        }
+
+        .greeting {
+            color: #b45f2b;
+            font-weight: 500;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .greeting span {
+            display: inline-block;
+            background: #f5d5a4;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            color: #8b4513;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #d4a373, #b5835a);
+            border: none;
+            padding: 14px 28px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 60px;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin: 10px 0 20px;
+            font-family: inherit;
+            width: 80%;
+            letter-spacing: 1px;
+        }
+
+        .start-btn:active {
+            transform: scale(0.96);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .heart-content {
+            display: none;
+            animation: fadeRise 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+        }
+
+        .heart-content.active {
+            display: block;
+        }
+
+        @keyframes fadeRise {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .photo-frame {
+            margin: 20px 0 20px;
+            border-radius: 40px;
+            background: linear-gradient(135deg, #e8c9a0, #d4a373);
+            padding: 5px;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            max-height: 450px;
+            object-fit: cover;
+            border-radius: 36px;
+            display: block;
+            background: #f5e6d3;
+        }
+
+        .music-player {
+            background: rgba(180, 95, 43, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 56px;
+            padding: 10px 20px;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            border: 1px solid #d4a373;
+        }
+
+        .track-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #5a2e0e;
+            font-weight: 500;
+        }
+
+        .track-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: #f5d5a480;
+            padding: 4px 12px;
+            border-radius: 30px;
+            color: #6b3a1a;
+        }
+
+        .play-pause {
+            background: #b5835a;
+            border: none;
+            color: white;
+            font-size: 1.3rem;
+            padding: 8px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .play-pause:active {
+            transform: scale(0.94);
+        }
+
+        .tiny-note {
+            margin-top: 18px;
+            font-size: 11px;
+            color: #b45f2b;
+            opacity: 0.8;
+            font-style: italic;
+        }
+
+        button {
+            background: none;
+            border: none;
+        }
+        
+        .photo-placeholder {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #e8c9a0, #d4a373);
+            border-radius: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #5a2e0e;
+            font-size: 18px;
+            text-align: center;
+            padding: 20px;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .photo-placeholder span {
+            font-size: 48px;
+        }
+        
+        .heart-icon {
+            font-size: 2rem;
+            color: #d4a373;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="love-card">
+    <div class="greeting">
+        <span>🌷 для самой лучшей мамы 🌷</span>
+    </div>
+
+    <button class="start-btn" id="startButton">🌸 ОТКРЫТЬ 🌸</button>
+
+    <div id="magicContent" class="heart-content">
+        <div class="photo-frame" id="ourPhotoFrame">
+            <div id="photoContainer"></div>
+        </div>
+
+        <div class="music-player">
+            <div class="track-info">
+                <span>🎵</span>
+                <div class="track-name">Elbrus Dzhanmirzoev — Спасибо небесам за такую маму</div>
+            </div>
+            <button class="play-pause" id="playPauseBtn">▶️ Слушать</button>
+        </div>
+        <div class="tiny-note">
+            🌹 спасибо тебе, мамочка, за всё 🌹
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ========== ФАЙЛЫ МАМЫ ==========
+        const MOM_PHOTO_URL = "1c074c6d-1b08-48d0-8517-0a96df65ee5d.jpg";
+        const MOM_MP3_URL = "JElbrus_Dzhanmirzoev_-_Spasibo_nebesam_za_takuyu_mamu_63380580.mp3";
+        // =================================
+        
+        function loadPhoto(url) {
+            const container = document.getElementById('photoContainer');
+            container.innerHTML = '';
+            
+            const img = new Image();
+            img.style.width = '100%';
+            img.style.borderRadius = '36px';
+            img.style.display = 'block';
+            img.style.cursor = 'pointer';
+            
+            img.onload = function() {
+                container.innerHTML = '';
+                container.appendChild(img);
+                img.addEventListener('click', () => window.open(url, '_blank'));
+                console.log("✅ Фото мамы загружено!");
+            };
+            
+            img.onerror = function() {
+                container.innerHTML = `
+                    <div class="photo-placeholder">
+                        <span>🌻</span>
+                        <p>Фото не найдено</p>
+                        <p style="font-size: 12px;">Файл "${url}" должен лежать в той же папке</p>
+                    </div>
+                `;
+                console.error("❌ Фото мамы не загружено:", url);
+            };
+            
+            img.src = url;
+        }
+        
+        let audio = new Audio();
+        let isPlaying = false;
+        
+        function initMusic(musicUrl) {
+            audio.src = musicUrl;
+            audio.preload = "auto";
+            audio.loop = true;
+            audio.load();
+            console.log("🎵 Загружаем музыку для мамы:", musicUrl);
+        }
+        
+        function startMusic() {
+            if (!audio.src || audio.src === window.location.href) {
+                console.error("Нет ссылки на музыку!");
+                return;
+            }
+            
+            audio.play().then(() => {
+                isPlaying = true;
+                playBtn.innerHTML = "⏸️ Пауза";
+                console.log("🎶 Музыка играет!");
+            }).catch(e => {
+                console.error("Ошибка воспроизведения:", e);
+            });
+        }
+        
+        function togglePlay() {
+            if (isPlaying) {
+                audio.pause();
+                playBtn.innerHTML = "▶️ Слушать";
+                isPlaying = false;
+            } else {
+                audio.play().catch(e => {
+                    console.log("Ошибка:", e);
+                });
+                playBtn.innerHTML = "⏸️ Пауза";
+                isPlaying = true;
+            }
+        }
+        
+        initMusic(MOM_MP3_URL);
+        
+        const playBtn = document.getElementById('playPauseBtn');
+        playBtn.addEventListener('click', togglePlay);
+        
+        audio.addEventListener('ended', () => {
+            audio.currentTime = 0;
+            audio.play();
+        });
+        audio.addEventListener('play', () => {
+            isPlaying = true;
+            playBtn.innerHTML = "⏸️ Пауза";
+        });
+        audio.addEventListener('pause', () => {
+            isPlaying = false;
+            playBtn.innerHTML = "▶️ Слушать";
+        });
+        
+        const startBtn = document.getElementById('startButton');
+        const contentBlock = document.getElementById('magicContent');
+        
+        startBtn.addEventListener('click', () => {
+            if (!contentBlock.classList.contains('active')) {
+                contentBlock.classList.add('active');
+                startBtn.style.opacity = '0.7';
+                startBtn.disabled = true;
+                startBtn.innerText = '✨ Открыто ✨';
+                
+                loadPhoto(MOM_PHOTO_URL);
+                startMusic();
+            }
+        });
+        
+        console.log("✅ Страница для мамы загружена!");
+        console.log("📁 Ищем фото:", MOM_PHOTO_URL);
+        console.log("🎵 Ищем песню:", MOM_MP3_URL);
+        console.log("💡 Файлы должны лежать в одной папке с index.html");
+    })();
+</script>
+</body>
+</html>
